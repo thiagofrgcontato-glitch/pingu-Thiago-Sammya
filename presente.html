@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letícia & Thiago ❤️</title>
+    <style>
+        body { 
+            margin: 0; 
+            background: radial-gradient(circle at top, #1a365d 0%, #0d1117 100%); 
+            background-attachment: fixed;
+            color: white; 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; 
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+        }
+
+        .main-container { width: 100%; max-width: 500px; padding: 0 0 40px 0; }
+
+        .cover-wrapper { position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; }
+        .foto-capa, .video-capa { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+        .video-capa { display: none; }
+
+        .top-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gradiente-overlay { 
+            position: absolute; 
+            bottom: 0; 
+            width: 100%; 
+            height: 50%; 
+            background: linear-gradient(to top, #0d1117 15%, transparent 100%); 
+            z-index: 2;
+        }
+
+        .header-content { text-align: center; padding: 20px; position: relative; z-index: 3; }
+        h1 { font-size: 28px; margin: 0; font-weight: 700; }
+        .sub-data { color: #888; font-size: 14px; margin-top: 8px; }
+
+        .timer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 20px; }
+        .timer-box { 
+            background: #1c1c1e; padding: 20px 10px; border-radius: 18px; 
+            text-align: center; display: flex; flex-direction: column; justify-content: center;
+        }
+        .timer-box .num { font-size: 26px; font-weight: 800; color: #5db0e5; margin-bottom: 5px; }
+        .timer-box .label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+
+        .carousel { 
+            width: 90%; 
+            margin: 20px auto; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            position: relative; 
+            aspect-ratio: 16 / 9; 
+        }
+        .carousel-track { display: flex; transition: transform 0.8s ease-in-out; }
+        .carousel-track img { 
+            width: 100%; 
+            height: 100%;
+            object-fit: cover; 
+            flex-shrink: 0; 
+        }
+
+        .music-section { text-align: center; padding: 10px 20px; }
+        .song-name { color: #5db0e5; font-size: 14px; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; }
+        audio { width: 100%; filter: invert(100%); }
+
+        .btn-principal { 
+            background: #5db0e5; color: black; padding: 18px; border-radius: 35px; 
+            font-weight: 700; font-size: 16px; border: none; width: 85%; cursor: pointer; margin: 25px auto; display: block;
+        }
+
+        .caixa-mensagem { 
+            display: none; 
+            background: linear-gradient(135deg, #7ec8f3 0%, #5db0e5 100%); 
+            color: #0d1117; width: 85%; margin: 0 auto; padding: 25px; border-radius: 25px; 
+            text-align: left; line-height: 1.5; box-shadow: 0 10px 30px rgba(93, 176, 229, 0.3);
+        }
+        .msg-top-label { display: block; font-weight: 800; font-size: 13px; text-transform: uppercase; margin-bottom: 12px; opacity: 0.7; }
+        
+        .msg-text { 
+            font-size: 17px; 
+            font-weight: 600; 
+            white-space: pre-line; 
+        }
+
+        /* ESTILO DO CONTADOR ATUALIZADO */
+        .contador-consecutivo {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .label-consecutivo { font-size: 13px; font-weight: 700; opacity: 0.9; display: block; margin-bottom: 5px;}
+        .dias-consecutivos { font-size: 28px; font-weight: 800; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="cover-wrapper">
+            <span class="top-label">Sobre o casal</span>
+            <img src="foto.jpg" id="minhaFoto" class="foto-capa">
+            <video id="meuVideo" class="video-capa" loop muted playsinline><source src="video.mp4" type="video/mp4"></video>
+            <div class="gradiente-overlay"></div>
+        </div>
+
+        <div class="header-content">
+            <h1>Letícia & Thiago ❤️</h1>
+            <div class="sub-data">desde 21/08/2025</div>
+        </div>
+
+        <div class="timer-grid">
+            <div class="timer-box"><span class="num" id="anos">0</span><span class="label">Anos</span></div>
+            <div class="timer-box"><span class="num" id="meses">0</span><span class="label">Meses</span></div>
+            <div class="timer-box"><span class="num" id="dias">0</span><span class="label">Dias</span></div>
+            <div class="timer-box"><span class="num" id="horas">0</span><span class="label">Horas</span></div>
+            <div class="timer-box"><span class="num" id="minutos">0</span><span class="label">Minutos</span></div>
+            <div class="timer-box"><span class="num" id="segundos">0</span><span class="label">Segundos</span></div>
+        </div>
+
+        <div class="carousel">
+            <div class="carousel-track" id="track">
+                <img src="foto1.jpg"><img src="foto2.jpg"><img src="foto3.jpg">
+                <img src="foto4.jpg"><img src="foto5.jpg"><img src="foto6.jpg">
+            </div>
+        </div>
+
+        <div class="music-section">
+            <div class="song-name">Sacha Distel - La belle vie</div>
+            <audio id="meuAudio" controls><source src="musica.mp3" type="audio/mpeg"></audio>
+        </div>
+
+        <button class="btn-principal" id="botaoIniciar" onclick="ativarTudo()">Vamos lá</button>
+
+        <div id="caixaAzul" class="caixa-mensagem">
+            <span class="msg-top-label">Mensagem especial</span>
+            <div class="msg-text">Para minha futura esposa Letícia,
+
+Às vezes, me pego refletindo sobre a sorte que tenho em ter você ao meu lado. Agradeço todos os dias por ter encontrado alguém tão especial, que me ama exatamente como sou. Amo a forma que você traz uma leveza à minha vida. Cada momento ao seu lado é uma verdadeira bênção de Deus, assim como foi a forma que a gente se conheceu kkk.
+
+Ter você do meu lado todos os dias é algo que faz meu coração transbordar de felicidade, parece brega, mas é verdade kkk. Lembro dos nossos risos, das nossas conversas e, principalmente, dos momentos mais simples de quando a gente tá junto. Cada gesto seu, cada olhar trocado, reforça em mim o quanto eu quero levar você pro resto da minha vida.
+
+Sonho com um futuro onde continuaremos a compartilhar sorrisos, aventuras e muito amor. Um futuro em que possamos crescer juntos, enfrentar desafios e celebrar vitórias, sempre com a certeza de que estaremos um ao lado do outro.
+
+Te amo hoje, amanhã e sempre. Espero que possamos continuar para sempre a construir nossa história, repleta de amor, gratidão e felicidade.
+
+Com todo o meu amor,
+Thiago ❤️</div>
+
+            <div class="contador-consecutivo">
+                <span class="label-consecutivo">total de dias consecutivos ao lado da minha melhor companhia 💙</span>
+                <span class="dias-consecutivos" id="diasConsecutivos">0 Dias</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dataInicio = new Date(2025, 7, 21, 0, 0, 0); // Namoro
+        const dataConhecemos = new Date(2025, 6, 18, 1, 26, 0); // 18/07/2025 às 01:26
+
+        function atualizarContador() {
+            const agora = new Date();
+            
+            // Contador Superior
+            let anos = agora.getFullYear() - dataInicio.getFullYear();
+            let meses = agora.getMonth() - dataInicio.getMonth();
+            let dias = agora.getDate() - dataInicio.getDate();
+            if (dias < 0) { meses--; let ult = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate(); dias += ult; }
+            if (meses < 0) { anos--; meses += 12; }
+            document.getElementById('anos').innerText = anos;
+            document.getElementById('meses').innerText = meses;
+            document.getElementById('dias').innerText = dias;
+            document.getElementById('horas').innerText = agora.getHours();
+            document.getElementById('minutos').innerText = agora.getMinutes();
+            document.getElementById('segundos').innerText = agora.getSeconds();
+
+            // Total de Dias Consecutivos
+            const diffTime = Math.abs(agora - dataConhecemos);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('diasConsecutivos').innerText = diffDays + " Dias";
+        }
+
+        let currentSlide = 0;
+        let carrosselInterval;
+
+        function moverAutomatico() {
+            const track = document.getElementById('track');
+            currentSlide = (currentSlide + 1) % 6;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function ativarTudo() {
+            document.getElementById('caixaAzul').style.display = "block";
+            document.getElementById('botaoIniciar').style.display = "none";
+            document.getElementById('meuAudio').play().catch(e => console.log(e));
+            document.getElementById('minhaFoto').style.display = "none";
+            const video = document.getElementById('meuVideo');
+            video.style.display = "block";
+            video.play();
+            if (!carrosselInterval) {
+                carrosselInterval = setInterval(moverAutomatico, 3000);
+            }
+        }
+
+        setInterval(atualizarContador, 1000);
+        atualizarContador();
+    </script>
+</body>
+</html>
